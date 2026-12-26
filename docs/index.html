@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How many labels? — data-efficiency and calibrated trust, from archives to zebrafish hearts</title>
+<style>
+:root{
+  --ink:#1a1d24; --muted:#5b6472; --line:#e4e7ec; --bg:#fbfbf9; --card:#ffffff;
+  --blue:#2457c5; --red:#c53030; --green:#0e7d5a; --violet:#6d3fc0; --amber:#b45309;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:"Charter","Georgia",serif;background:var(--bg);color:var(--ink);line-height:1.55}
+.wrap{max-width:980px;margin:0 auto;padding:0 20px}
+header{padding:56px 0 30px;border-bottom:1px solid var(--line)}
+h1{font-size:2.3rem;font-weight:700;letter-spacing:-.01em}
+.sub{font-size:1.12rem;color:var(--muted);margin-top:10px;max-width:46em}
+.byline{margin-top:14px;font-family:"Helvetica Neue",Arial,sans-serif;font-size:.85rem;color:var(--muted)}
+.byline a{color:var(--blue);text-decoration:none}
+section{padding:40px 0;border-bottom:1px solid var(--line)}
+h2{font-size:1.45rem;margin-bottom:6px}
+h2 .no{color:var(--muted);font-weight:400}
+.lead{color:var(--muted);margin-bottom:22px;max-width:50em}
+.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:18px 20px;margin-top:14px}
+.flex{display:flex;gap:22px;flex-wrap:wrap}
+.flex>div{flex:1;min-width:300px}
+canvas{width:100%;height:auto;display:block}
+.controls{display:flex;align-items:center;gap:12px;margin-top:10px;font-family:"Helvetica Neue",Arial,sans-serif;font-size:.85rem}
+button{font:inherit;padding:6px 16px;border:1px solid var(--line);background:#fff;border-radius:6px;cursor:pointer}
+button:hover{background:#f3f4f6}
+input[type=range]{flex:1}
+.ovl{width:100%;max-width:300px;border-radius:8px;border:1px solid var(--line);image-rendering:auto;background:#000}
+.badge{display:inline-block;font-family:"Helvetica Neue",Arial,sans-serif;font-size:.75rem;padding:2px 9px;border-radius:99px;border:1px solid var(--line);color:var(--muted);margin-left:8px;vertical-align:middle}
+.gt,.pred{font-family:"SF Mono",ui-monospace,Menlo,monospace;font-size:.95rem;padding:10px 12px;border-radius:7px;margin-top:8px;overflow-x:auto;white-space:nowrap}
+.gt{background:#f2f6ee;border:1px solid #dbe7d0}
+.pred{background:#f6f3fc;border:1px solid #e4dbf2}
+.pred .ok{color:var(--ink)} .pred .bad{color:#c02626;background:#fde8e8;border-radius:2px}
+.lab{font-family:"Helvetica Neue",Arial,sans-serif;font-size:.72rem;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);margin-top:14px}
+.cerbig{font-family:"Helvetica Neue",Arial,sans-serif;font-weight:700;font-size:1.5rem}
+.nstops{display:flex;justify-content:space-between;font-family:"Helvetica Neue",Arial,sans-serif;font-size:.72rem;color:var(--muted);margin-top:2px}
+img.linecrop{width:100%;background:#fff;border:1px solid var(--line);border-radius:6px;padding:6px}
+svg text{font-family:"Helvetica Neue",Arial,sans-serif}
+.note{font-size:.88rem;color:var(--muted);margin-top:10px}
+.kpis{display:flex;gap:14px;flex-wrap:wrap;margin-top:16px}
+.kpi{flex:1;min-width:150px;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px 16px}
+.kpi b{display:block;font-size:1.45rem;font-family:"Helvetica Neue",Arial,sans-serif}
+.kpi span{font-size:.8rem;color:var(--muted);font-family:"Helvetica Neue",Arial,sans-serif}
+footer{padding:30px 0 60px;color:var(--muted);font-size:.85rem;font-family:"Helvetica Neue",Arial,sans-serif}
+footer a{color:var(--blue);text-decoration:none}
+.ex-nav{display:flex;gap:6px;flex-wrap:wrap;margin-top:10px}
+.ex-nav button{padding:3px 10px;font-size:.78rem}
+.ex-nav button.on{background:var(--ink);color:#fff;border-color:var(--ink)}
+@media (prefers-color-scheme: dark){
+  :root{--ink:#e8e8e4;--muted:#9aa2ad;--line:#2c2f36;--bg:#141519;--card:#1b1d22}
+  button{background:#22242a;color:var(--ink)} button:hover{background:#2a2d34}
+  .gt{background:#1d2a1d;border-color:#2c3f2a} .pred{background:#241f31;border-color:#37305c}
+  .pred .bad{background:#4a1d1d;color:#ff9e9e}
+  img.linecrop{background:#e8e8e4}
+  .ex-nav button.on{background:#e8e8e4;color:#141519}
+}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+  <h1>How many labels?</h1>
+  <p class="sub">How many human-corrected examples does a model need before you can trust it &mdash; and can it tell you when not to? One experimental protocol, run in two very different domains: <b>1700s Swedish court handwriting</b> and <b>zebrafish heart imaging</b>.</p>
+  <p class="byline">Abhishek Jha &middot; December 2026 &middot; <a href="https://github.com/AbhiPandit1/how-many-labels">code &amp; data on GitHub</a></p>
+</div></header>
+
+<section><div class="wrap">
+  <h2><span class="no">1&nbsp;&middot;&nbsp;</span>A beating heart, from 800 labeled frames</h2>
+  <p class="lead">A segmentation model trained on only 800 annotated frames (80 fish) from the public PRIZM dataset, applied to a 590-frame time-lapse of an <b>unseen fish on raw microscope frames</b>. Chamber areas recover the cardiac rhythm; per-frame confidence is tracked throughout. Press play.</p>
+  <div class="card"><div class="flex">
+    <div style="flex:0 0 300px">
+      <img id="ovl" class="ovl" src="assets/overlays/ov_000.png" alt="segmentation overlay">
+      <div class="controls">
+        <button id="play">&#9654; Play</button>
+        <span id="frameno" style="min-width:90px">frame 0</span>
+      </div>
+      <p class="note"><span style="color:var(--blue)">&#9632;</span> ventricle &nbsp; <span style="color:var(--red)">&#9632;</span> atrium &mdash; model has never seen this fish.</p>
+    </div>
+    <div>
+      <canvas id="wave" width="640" height="300"></canvas>
+      <input type="range" id="scrub" min="0" max="588" value="0">
+      <p class="note">Ventricle area oscillates with a period of 8 frames &mdash; ~74 beats across the series. Drag to scrub; the overlay follows the waveform.</p>
+    </div>
+  </div></div>
+  <div class="kpis">
+    <div class="kpi"><b>0.86</b><span>chamber Dice, 60 held-out fish</span></div>
+    <div class="kpi"><b>~74</b><span>heartbeats recovered from one time-lapse</span></div>
+    <div class="kpi"><b>800</b><span>annotated frames were enough</span></div>
+  </div>
+</div></section>
+
+<section><div class="wrap">
+  <h2><span class="no">2&nbsp;&middot;&nbsp;</span>Watch a model learn a 1702 scribe</h2>
+  <p class="lead">Riksarkivet&rsquo;s public recognition model, adapted with N corrected lines of one scribe&rsquo;s hand, evaluated on pages it has never seen. Move the slider: red marks the characters the model still gets wrong.</p>
+  <div class="card">
+    <img id="crop" class="linecrop" src="" alt="manuscript line">
+    <div class="lab">Ground truth (what the scribe wrote)</div>
+    <div class="gt" id="gt"></div>
+    <div class="lab">Model reads it as <span class="badge" id="cerbadge"></span></div>
+    <div class="pred" id="pred"></div>
+    <div class="controls" style="margin-top:16px">
+      <span style="white-space:nowrap">Corrected lines:</span>
+      <input type="range" id="nslider" min="0" max="5" value="0" step="1">
+      <span class="cerbig" id="cerbig"></span>
+    </div>
+    <div class="nstops"><span>0</span><span>100</span><span>200</span><span>400</span><span>600</span><span>800</span></div>
+    <div class="ex-nav" id="exnav"></div>
+  </div>
+</div></section>
+
+<section><div class="wrap">
+  <h2><span class="no">3&nbsp;&middot;&nbsp;</span>The curves &mdash; and what they say</h2>
+  <p class="lead">Same protocol in both domains: disjoint held-out test (by page / by fish), nested training subsets, train-to-convergence with early stopping.</p>
+  <div class="flex">
+    <div class="card"><div id="chart-htr"></div>
+      <p class="note"><b>Handwriting.</b> With the right base model, ~100 corrected lines reach <i>searchable</i> (15% CER) and 400&ndash;600 approach <i>readable</i> (8%). A generic 3B vision-language model plateaus above 50% no matter how much data &mdash; architecture dominates annotation budget.</p></div>
+    <div class="card"><div id="chart-zeb"></div>
+      <p class="note"><b>Zebrafish.</b> The same threshold behaviour: 5 fish collapse, 10 fish already give Dice 0.77, 40 fish reach 0.83. Below the threshold the model&rsquo;s confidence is uninformative &mdash; <i>calibration requires competence</i>. Trustworthy routing of uncertain cases to experts only works once a model clears usability.</p></div>
+  </div>
+  <div class="kpis">
+    <div class="kpi"><b>2&ndash;4 pages</b><span>of corrections make a new scribe searchable</span></div>
+    <div class="kpi"><b>10 fish</b><span>already give usable chamber segmentation</span></div>
+    <div class="kpi"><b>1 protocol</b><span>answers the same question in both domains</span></div>
+  </div>
+</div></section>
+
+<section><div class="wrap">
+  <h2><span class="no">4&nbsp;&middot;&nbsp;</span>Why this matters</h2>
+  <div class="flex">
+    <div class="card"><b>Archives.</b><p class="note">Most historical hands have no trained model. These curves put a price on changing that: a few corrected pages per scribe, not a new corpus. That is the difference between digitised images and a searchable archive.</p></div>
+    <div class="card"><b>Rare phenotypes.</b><p class="note">Rare means few labels, by definition. The same curves say how much annotation a new assay needs, and calibrated confidence says when a prediction should be routed to an expert instead of trusted &mdash; the foundation of trustworthy multimodal analysis in biology.</p></div>
+  </div>
+</div></section>
+
+<footer><div class="wrap">
+  Data &amp; models: PRIZM (Kim et&nbsp;al., figshare 32109697) &middot; Svea hovr&auml;tt 1713 benchmark (ArchiveTrust) &middot; Riksarkivet trocr-base-handwritten-hist-swe-2 &middot; Qwen2.5-VL-3B.
+  All experiments ran as serverless A100 jobs; total compute &asymp; 45 GPU-hours. &nbsp;<a href="https://github.com/AbhiPandit1/how-many-labels">github.com/AbhiPandit1/how-many-labels</a>
+</div></footer>
+
+<script>
+const NS=['N000','N100','N200','N400','N600','N800'], NL=[0,100,200,400,600,800];
+
+/* ---------- section 1: waveform + scrubber ---------- */
+fetch('assets/series.json').then(r=>r.json()).then(S=>{
+  const cv=document.getElementById('wave'), ctx=cv.getContext('2d');
+  const W=cv.width,H=cv.height,P=34;
+  const vmax=Math.max(...S.v)*1.06;
+  const x=i=>P+(W-P-8)*i/(S.v.length-1), y=v=>H-24-(H-60)*(v/vmax);
+  let cur=0, playing=false;
+  function draw(){
+    const dark=matchMedia('(prefers-color-scheme: dark)').matches;
+    ctx.clearRect(0,0,W,H);
+    ctx.strokeStyle=dark?'#3a3d45':'#e4e7ec'; ctx.beginPath();
+    for(let g=0;g<=4;g++){const yy=H-24-(H-60)*g/4; ctx.moveTo(P,yy);ctx.lineTo(W-8,yy);}
+    ctx.stroke();
+    function line(arr,col){ctx.strokeStyle=col;ctx.lineWidth=1.3;ctx.beginPath();
+      arr.forEach((v,i)=>{i?ctx.lineTo(x(i),y(v)):ctx.moveTo(x(i),y(v))});ctx.stroke();}
+    line(S.v,'#2457c5'); line(S.a,'#c53030');
+    ctx.strokeStyle=dark?'#e8e8e4':'#1a1d24'; ctx.lineWidth=1.5;
+    ctx.beginPath();ctx.moveTo(x(cur),30);ctx.lineTo(x(cur),H-24);ctx.stroke();
+    ctx.fillStyle=dark?'#9aa2ad':'#5b6472'; ctx.font='11px Helvetica';
+    ctx.fillText('chamber area (px)',P,16);
+  }
+  const ovl=document.getElementById('ovl'), scrub=document.getElementById('scrub'),
+        fno=document.getElementById('frameno'), btn=document.getElementById('play');
+  function setFrame(i){cur=i; scrub.value=i; fno.textContent='frame '+i;
+    ovl.src='assets/overlays/ov_'+String(Math.round(i/10)*10).padStart(3,'0')+'.png'; draw();}
+  scrub.addEventListener('input',e=>{playing=false;btn.innerHTML='&#9654; Play';setFrame(+e.target.value)});
+  btn.addEventListener('click',()=>{playing=!playing;btn.innerHTML=playing?'&#10074;&#10074; Pause':'&#9654; Play';if(playing)tick()});
+  let last=0;
+  function tick(ts){if(!playing)return;
+    setFrame((cur+2)%589); setTimeout(()=>requestAnimationFrame(tick),90);}
+  setFrame(0);
+  matchMedia('(prefers-color-scheme: dark)').addEventListener('change',draw);
+});
+
+/* ---------- section 2: watch it learn ---------- */
+fetch('assets/htr_examples.json').then(r=>r.json()).then(EX=>{
+  let ei=0, ni=0;
+  const nav=document.getElementById('exnav');
+  EX.forEach((e,i)=>{const b=document.createElement('button');b.textContent='line '+(i+1);
+    b.onclick=()=>{ei=i;render();};nav.appendChild(b);});
+  function diffMark(gt,pred){ /* char-level marking via LCS */
+    const a=pred,b=gt,m=a.length,n=b.length;
+    const d=Array.from({length:m+1},()=>new Array(n+1).fill(0));
+    for(let i=1;i<=m;i++)for(let j=1;j<=n;j++)
+      d[i][j]=a[i-1]===b[j-1]?d[i-1][j-1]+1:Math.max(d[i-1][j],d[i][j-1]);
+    const keep=new Array(m).fill(false);
+    let i=m,j=n;
+    while(i>0&&j>0){if(a[i-1]===b[j-1]&&d[i][j]===d[i-1][j-1]+1){keep[i-1]=true;i--;j--;}
+      else if(d[i-1][j]>=d[i][j-1])i--;else j--;}
+    let out='';
+    for(let k=0;k<m;k++){const ch=a[k].replace(/&/g,'&amp;').replace(/</g,'&lt;');
+      out+=keep[k]?'<span class="ok">'+ch+'</span>':'<span class="bad">'+ch+'</span>';}
+    return out||'<span class="bad">(empty)</span>';
+  }
+  function render(){
+    const e=EX[ei], n=NS[ni];
+    document.getElementById('crop').src='assets/'+e.id.slice(0,12)+'.jpg';
+    document.getElementById('gt').textContent=e.gt;
+    document.getElementById('pred').innerHTML=diffMark(e.gt,e.preds[n]);
+    const cer=e.cers[n];
+    document.getElementById('cerbig').textContent=(cer*100).toFixed(1)+'% CER';
+    document.getElementById('cerbadge').textContent=NL[ni]===0?'base model, zero-shot':'after '+NL[ni]+' corrected lines';
+    [...nav.children].forEach((b,i)=>b.classList.toggle('on',i===ei));
+  }
+  document.getElementById('nslider').addEventListener('input',e=>{ni=+e.target.value;render();});
+  render();
+});
+
+/* ---------- section 3: SVG curves ---------- */
+function curveSVG(el, series, ymax, ylab, thresholds){
+  const W=440,H=280,P=40;
+  const xs=[0,100,200,400,600,800];
+  const X=v=>P+(W-P-10)*(v/800), Y=v=>H-30-(H-64)*(v/ymax);
+  let s='<svg viewBox="0 0 '+W+' '+H+'" style="width:100%">';
+  for(const t of thresholds)
+    s+='<line x1="'+P+'" y1="'+Y(t.v)+'" x2="'+(W-10)+'" y2="'+Y(t.v)+'" stroke="#999" stroke-dasharray="4 3" stroke-width="0.8"/>'+
+       '<text x="'+(W-12)+'" y="'+(Y(t.v)-4)+'" font-size="9" fill="#888" text-anchor="end">'+t.l+'</text>';
+  for(const se of series){
+    let pts=se.pts.map(p=>X(p[0])+','+Y(p[1])).join(' ');
+    s+='<polyline points="'+pts+'" fill="none" stroke="'+se.c+'" stroke-width="2"/>';
+    for(const p of se.pts)
+      s+='<circle cx="'+X(p[0])+'" cy="'+Y(p[1])+'" r="3.2" fill="'+se.c+'"><title>'+se.n+' · '+p[0]+' labels → '+p[1]+'</title></circle>';
+  }
+  let lx=P+6;
+  for(const se of series){
+    s+='<rect x="'+lx+'" y="10" width="9" height="9" fill="'+se.c+'"/><text x="'+(lx+13)+'" y="18" font-size="10" fill="#777">'+se.n+'</text>';
+    lx+=se.n.length*6+34;
+  }
+  for(const v of xs) s+='<text x="'+X(v)+'" y="'+(H-14)+'" font-size="9" fill="#888" text-anchor="middle">'+v+'</text>';
+  s+='<text x="12" y="'+(H/2)+'" font-size="10" fill="#888" transform="rotate(-90 12 '+(H/2)+')" text-anchor="middle">'+ylab+'</text>';
+  s+='</svg>';
+  document.getElementById(el).innerHTML=s;
+}
+curveSVG('chart-htr',[
+ {n:'Scribe A (specialist base)',c:'#2457c5',pts:[[0,20.6],[100,15.1],[200,13.1],[400,11.9],[600,10.2],[800,9.6]]},
+ {n:'Scribe B',c:'#c53030',pts:[[0,14.7],[100,10.5],[200,9.5],[400,8.2],[600,7.6],[800,8.2]]},
+ {n:'Scribe C',c:'#0e7d5a',pts:[[0,17.1],[100,13.7],[200,12.6],[400,11.7]]}
+],42,'Character Error Rate (%)',[{v:15,l:'searchable 15%'},{v:8,l:'readable 8%'}]);
+curveSVG('chart-zeb',[
+ {n:'chamber segmentation',c:'#6d3fc0',pts:[[50,0.233],[100,0.770],[200,0.788],[400,0.826],[800,0.855]]}
+],1.0,'Mean chamber Dice (60 held-out fish)',[{v:0.8,l:'usable 0.80'}]);
+</script>
+</body>
+</html>

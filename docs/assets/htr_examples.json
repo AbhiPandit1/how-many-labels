@@ -1,0 +1,202 @@
+[
+ {
+  "id": "f52d16f8a9a0dae1aa8a096a4521412ea7bb67a9e540404f2a0bfa6fe1b0e68a",
+  "gt": "dess Embete, efftersom han nu gifwit sig",
+  "preds": {
+   "N000": "Sälldess Embete, hans Leutn Mobeck på 21/5",
+   "N100": "hafde Embete, efftersom han nu gifwit sig",
+   "N200": "hafde Embete, efftersom han nu gifwit sig",
+   "N400": "dess Embete, efftersom han nu gifwit sig",
+   "N600": "dess Embete, efftersom han nu gifwit sig",
+   "N800": "ders Embete, efftersom han nu gifwit sig"
+  },
+  "cers": {
+   "N000": 0.7,
+   "N100": 0.125,
+   "N200": 0.125,
+   "N400": 0.0,
+   "N600": 0.0,
+   "N800": 0.025
+  }
+ },
+ {
+  "id": "1bbeb31b96ebf7d84773247ed012d85600d21227253902dab8eb3d0bca19203d",
+  "gt": "kian, ytterst i Pastoratet emot Räf-",
+  "preds": {
+   "N000": "män ej först. S:m är Åsen 1.die Räf¬",
+   "N100": "män, ytterst i Pastoratet emot Räf-",
+   "N200": "mälte ytterst i Pastoratet emot Räf-",
+   "N400": "män, ytterst i Pastoratet emot Räf-",
+   "N600": "Johan ytterst i Pastoratet emot Räf-",
+   "N800": "dran, ytterst i Pastoratet emot Räf-"
+  },
+  "cers": {
+   "N000": 0.7222,
+   "N100": 0.0833,
+   "N200": 0.1389,
+   "N400": 0.0833,
+   "N600": 0.1111,
+   "N800": 0.0556
+  }
+ },
+ {
+  "id": "4d3428a9eeed98a484389d32cb01ca516771ebd715e0ca9c9b61d06da892666f",
+  "gt": "rödning, Näfwertagning etc. ehuru",
+  "preds": {
+   "N000": "2. För Böhlet ey skatte huru",
+   "N100": "ordning. Näfwartagning etc. ehuru",
+   "N200": "ordning. Näfwartagning etc. ehuru",
+   "N400": "ordning. Näfwartagning etc. ehuru",
+   "N600": "ordning. Näfwartagning etc. ehuru",
+   "N800": "ordning. Näfwerstegning etc. ehuru"
+  },
+  "cers": {
+   "N000": 0.7273,
+   "N100": 0.1212,
+   "N200": 0.1212,
+   "N400": 0.1212,
+   "N600": 0.1212,
+   "N800": 0.1515
+  }
+ },
+ {
+  "id": "9b10af7ee5101ba88c2531fcef6c44db0528bb62b5fdd32ba65b7268ac7aa65a",
+  "gt": "lagor och andre tarfwer, så har han",
+  "preds": {
+   "N000": "tager och betahlninget samt",
+   "N100": "tager och andre tälfwer, så har han",
+   "N200": "tager och andre tiufwer, så har han",
+   "N400": "tager och andre tiufwer, så har han",
+   "N600": "tager och andre tarfwer, så har han",
+   "N800": "tager och andre tarfwer, så har han"
+  },
+  "cers": {
+   "N000": 0.6286,
+   "N100": 0.1143,
+   "N200": 0.1143,
+   "N400": 0.1143,
+   "N600": 0.0571,
+   "N800": 0.0571
+  }
+ },
+ {
+  "id": "db8652cb92a13676171f41f6082411b70b07abdbe233ca6561987cf67196d522",
+  "gt": "i Hållsiö ligger 3. Myhl från hufwud kyr-",
+  "preds": {
+   "N000": "hälsta tienst i Pastoratet. H.fört Kyr¬",
+   "N100": "hälsa ligger 3. Påhl från Hufud Kyr¬",
+   "N200": "hälsa ligger 3. Myhl från hufud-kyr",
+   "N400": "hälsa ligger 3. Pyhl från Hufud kyr-",
+   "N600": "hälsa ligger 3. Myhl från hufud-kyr",
+   "N800": "hälsa ligger 3. Myhl från Hufud Kyr-"
+  },
+  "cers": {
+   "N000": 0.7805,
+   "N100": 0.3171,
+   "N200": 0.2439,
+   "N400": 0.2439,
+   "N600": 0.2439,
+   "N800": 0.2439
+  }
+ },
+ {
+  "id": "7b01ffb8a497f783a7fbd2c8f292f2a888f267983b0b00771366462de6d34311",
+  "gt": "5. Daler. och en Söndag ståå kyrkioplicht",
+  "preds": {
+   "N000": "sig och en Sändigt",
+   "N100": "gl. och en Söndag ståå kyrkoplicht",
+   "N200": "el. och en Söndag ståå kyrkoplicht",
+   "N400": "gl. och en Söndag ståå kyrkioplicht",
+   "N600": "2. g. och en Söndag ståå kyrkioplicht",
+   "N800": ". R.d. och en Söndag ståå kyrkioplicht."
+  },
+  "cers": {
+   "N000": 0.6829,
+   "N100": 0.1951,
+   "N200": 0.1951,
+   "N400": 0.1707,
+   "N600": 0.1463,
+   "N800": 0.1707
+  }
+ },
+ {
+  "id": "66cd27faa4173dc22f8929ee10dd9f7ca94212397f1f94cd0b96566df050248d",
+  "gt": "sund. I Fors S. är Åsen 1 tunl. Crono",
+  "preds": {
+   "N000": "Johan Påhl Larss son är Åsen tills Crona¬",
+   "N100": "Junij. 7. Forss S.m är Åsen 1. tunl. Cronor",
+   "N200": "huadh. I Forss S. är Åsen 1. tunl. Cronan",
+   "N400": "stund. I Forss S.m är Åsen 1. tunl. Crona",
+   "N600": "sund I Fors S.n är Åsen 1. tunl. Crono",
+   "N800": "sund. I Forss S.n är Åsen 1. tunl. Crono-"
+  },
+  "cers": {
+   "N000": 0.5946,
+   "N100": 0.2432,
+   "N200": 0.1892,
+   "N400": 0.1351,
+   "N600": 0.0811,
+   "N800": 0.1081
+  }
+ },
+ {
+  "id": "74cdf7e3617b6b40bdec89ab2160911dc44065bfa28af303beeb6fb8ce4a4d37",
+  "gt": "måhl undsatt, så med Spanmåhl till",
+  "preds": {
+   "N000": "måhl stödt, som säker till",
+   "N100": "måhl undfått, så med Spann måhl till",
+   "N200": "måhl undfatt, så med Spann måhl till",
+   "N400": "måhl undsatt, så med Spannemåhl till lå-",
+   "N600": "måhl undsatt, så med Spannåhl till",
+   "N800": "måhl undsatt, så med Spannmähl till-"
+  },
+  "cers": {
+   "N000": 0.5294,
+   "N100": 0.1176,
+   "N200": 0.0882,
+   "N400": 0.1765,
+   "N600": 0.0294,
+   "N800": 0.0882
+  }
+ },
+ {
+  "id": "b5c7bc1260899bad42a787043ca8baaf32a168da5dcd777273373023ecd6f46f",
+  "gt": "i Åsen med 7/8 tun. korn, woro af",
+  "preds": {
+   "N000": "åsen med 7/8 dels tjdelskost det",
+   "N100": "åsen med 7/3. tum: korn, wore af",
+   "N200": "åsen med 7/3. tum: korn, wore af",
+   "N400": "åsen med 7/3. tum: korn, woro af",
+   "N600": "åsen med 7/3. tun: korn, woro af",
+   "N800": "åsen med 7/3. tun: korn, woro af"
+  },
+  "cers": {
+   "N000": 0.5758,
+   "N100": 0.2424,
+   "N200": 0.2424,
+   "N400": 0.2121,
+   "N600": 0.1818,
+   "N800": 0.1818
+  }
+ },
+ {
+  "id": "9fef2bb6cf26ea7bb7fa12f5aa5fed51a4d143f8a7407e309c81b4be7a877d07",
+  "gt": "gådt genom Ugnen i wäggen, dy",
+  "preds": {
+   "N000": "gårdt genom 35 Cap: Wtgden, den",
+   "N100": "rådt genom Ugnen i wäggen, dy",
+   "N200": "rådt genom ljnen i wäggen, dy",
+   "N400": "rådt genom ljnen i wäggen, dy",
+   "N600": "gådt genom Nyen i wäggen, dy",
+   "N800": "rådt genom lönen i wäggen, dy"
+  },
+  "cers": {
+   "N000": 0.4483,
+   "N100": 0.0345,
+   "N200": 0.1034,
+   "N400": 0.1034,
+   "N600": 0.1034,
+   "N800": 0.1034
+  }
+ }
+]
