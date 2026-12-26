@@ -118,7 +118,7 @@ footer a{color:var(--blue);text-decoration:none}
     <div class="card"><div id="chart-htr"></div>
       <p class="note"><b>Handwriting.</b> With the right base model, ~100 corrected lines reach <i>searchable</i> (15% CER) and 400&ndash;600 approach <i>readable</i> (8%). A generic 3B vision-language model plateaus above 50% no matter how much data &mdash; architecture dominates annotation budget.</p></div>
     <div class="card"><div id="chart-zeb"></div>
-      <p class="note"><b>Zebrafish.</b> The same threshold behaviour: 5 fish collapse, 10 fish already give Dice 0.77, 40 fish reach 0.83. Below the threshold the model&rsquo;s confidence is uninformative &mdash; <i>calibration requires competence</i>. Trustworthy routing of uncertain cases to experts only works once a model clears usability.</p></div>
+      <p class="note"><b>Zebrafish.</b> The same threshold behaviour: 5 fish collapse, 10 fish already give Dice 0.77, 40 fish reach 0.83. Below the threshold the model&rsquo;s confidence is uninformative &mdash; <i>calibration requires competence</i>. And even a competent model is not home free: on the adapted handwriting model, confidence correlates with error (mean log-prob &minus;0.75 on the best lines vs &minus;1.44 on the worst) yet naive sequence confidence catches only 17% of errors in its bottom 20% &mdash; principled uncertainty quantification is an open problem, not a solved checkbox.</p></div>
   </div>
   <div class="kpis">
     <div class="kpi"><b>2&ndash;4 pages</b><span>of corrections make a new scribe searchable</span></div>

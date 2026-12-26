@@ -38,6 +38,8 @@ Chamber segmentation (DeepLabV3-R50, ImageNet backbone) on PRIZM's 300×300 hear
 
 Below ~100 frames the model collapses — and in that regime its confidence is *uninformative* (risk–coverage inverts). Calibration requires competence: confidence-based review routing only becomes reliable once the model clears the usability threshold.
 
+**And competence is not calibration either:** on the adapted handwriting model (8.2% CER), per-line confidence clearly correlates with error (mean token log-prob −0.75 on the most accurate decile vs −1.44 on the least) — yet the least-confident 20% of lines capture only 17% of the character errors, and only 3 of 11 catastrophic lines. Naive sequence confidence is a signal, not a triage system. Principled uncertainty quantification remains the open problem.
+
 ## Result 3 — A usable functional readout from 800 labels
 
 ![Waveform](figures/zebra_waveform.png)
