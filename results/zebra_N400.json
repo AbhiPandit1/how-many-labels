@@ -1,0 +1,13 @@
+{
+ "exp": "zebra-prizm",
+ "n_frames": 400,
+ "test_mean_dice": 0.8257,
+ "risk_coverage": {
+  "0": 0.8257,
+  "10": 0.8276,
+  "20": 0.8286,
+  "30": 0.8269
+ },
+ "test_size": 600,
+ "minutes": 1.8
+}

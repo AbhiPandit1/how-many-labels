@@ -1,0 +1,8 @@
+{
+ "scribe": "scribeC_1713",
+ "n_lines": 200,
+ "test_cer": 0.5549,
+ "test_wordacc": 0.1709,
+ "test_size": 220,
+ "minutes": 36.2
+}

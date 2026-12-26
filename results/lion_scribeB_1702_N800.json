@@ -1,0 +1,9 @@
+{
+ "base": "lion-trocr",
+ "scribe": "scribeB_1702",
+ "n_lines": 800,
+ "test_cer": 0.0823,
+ "test_wordacc": 0.7031,
+ "test_size": 241,
+ "minutes": 4.1
+}
